@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Belajar React</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+  <div id="app"></div>
+
+  <script type="text/babel">
+    function Header() {
+      return (
+        <h1>
+          Belajar React bareng WPU 🚀
+        </h1>
+      );
+    }
+
+    function HomePage() {
+      const [likes, setLikes] = React.useState(0);
+
+      function nambah() {
+        setLikes(likes + 1);
+      }
+      function kurang() {
+        setLikes(likes - 1);
+      }
+
+      return (
+        <div>
+          <button onClick={nambah}> + </button>
+        <span> {likes} </span>
+            <button onClick={kurang}> - </button>
+        </div>
+      );
+    }
+
+    const container = document.getElementById("app");
+    const root = ReactDOM.createRoot(container);
+    root.render(<HomePage />);
+  </script>
+
+</body>
+</html>

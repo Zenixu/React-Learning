@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        background-color: lightslategray;
+        color: white;
+        padding: 3px;
+        margin: 5px 0;
+        list-style: none;
+        width: 200px;
+        text-align: center;
+        border-radius: 5px;
+        font-size: 1.2rem;
+      }
+      li:hover {
+        background-color: rgb(222, 222, 222);
+        cursor: pointer;
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="text/babel">
+      const Persegi = () => {
+        const [luas, setLuas] = React.useState(0);
+        const [sisi, setSisi] = React.useState(0);
+        return (
+          <div
+            style={{
+              textAlign: "center",
+              padding: "20px",
+              border: "1px solid black",
+              borderRadius: "10px",
+              width: "400px",
+              margin: "0 auto",
+              backgroundColor: "#f0f0f0",
+              color: "#333",
+            }}
+          >
+            <h2>Ini Komponen Persegi</h2>
+            <p>Rumus Luas Persegi = S x S</p>
+            <label>Sisi:</label>
+            <input type="number" onChange={(e) => setSisi(e.target.value)} />
+            <button
+              onClick={() => {
+                setLuas(sisi * sisi);
+              }}
+            ></button>
+            <h3>Luas Persegi: {luas}</h3>
+          </div>
+        );
+      };
+      const PersegiPanjang = () => {
+        const [luas, setLuas] = React.useState(0);
+        const [panjang, setPanjang] = React.useState(0);
+        const [lebar, setLebar] = React.useState(0);
+
+        return (
+          <div
+            style={{
+              textAlign: "center",
+              padding: "20px",
+              border: "1px solid black",
+              borderRadius: "10px",
+              width: "400px",
+              margin: "0 auto",
+              backgroundColor: "#f0f0f0",
+              color: "#333",
+            }}
+          >
+            <h2>Ini Komponen Persegi Panjang</h2>
+            <p>Rumus Luas Persegi Panjang = Panjang x Lebar</p>
+            <label>Panjang:</label>
+            <input type="number" onChange={(e) => setPanjang(e.target.value)} />
+            <br />
+            <label>Lebar:</label>
+            <input type="number" onChange={(e) => setLebar(e.target.value)} />
+            <br />
+            <button
+              onClick={() => {
+                setLuas(panjang * lebar);
+              }}
+            >
+              Hitung Luas
+            </button>
+            <h3>Luas Persegi Panjang: {luas}</h3>
+          </div>
+        );
+      };
+      const Segitiga = () => {
+        const [luas, setLuas] = React.useState(0);
+        const [alas, setAlas] = React.useState(0);
+        const [tinggi, setTinggi] = React.useState(0);
+
+        return (
+          <div
+            style={{
+              textAlign: "center",
+              padding: "20px",
+              border: "1px solid black",
+              borderRadius: "10px",
+              width: "400px",
+              margin: "0 auto",
+              backgroundColor: "#f0f0f0",
+              color: "#333",
+            }}
+          >
+            <h2>Ini Komponen Segitiga</h2>
+            <p>Rumus Luas Segitiga = 1/2 x Alas x Tinggi</p>
+            <label>Alas:</label>
+            <input type="number" onChange={(e) => setAlas(e.target.value)} />
+            <br />
+            <label>Tinggi:</label>
+            <input type="number" onChange={(e) => setTinggi(e.target.value)} />
+            <br />
+            <button
+              onClick={() => {
+                setLuas(0.5 * alas * tinggi);
+              }}
+            >
+              Hitung Luas
+            </button>
+            <h3>Luas Segitiga: {luas}</h3>
+          </div>
+        );
+      };
+      const Lingkaran = () => {
+        const [luas, setLuas] = React.useState(0);
+        const [jariJari, setJariJari] = React.useState(0);
+
+        return (
+          <div
+            style={{
+              textAlign: "center",
+              padding: "20px",
+              border: "1px solid black",
+              borderRadius: "10px",
+              width: "400px",
+              margin: "0 auto",
+              backgroundColor: "#f0f0f0",
+              color: "#333",
+            }}
+          >
+            <h2>Ini Komponen Lingkaran</h2>
+            <p>Rumus Luas Lingkaran = π x r x r</p>
+            <label>Jari-jari (r):</label>
+            <input
+              type="number"
+              onChange={(e) => setJariJari(e.target.value)}
+            />
+            <br />
+            <button
+              onClick={() => {
+                setLuas(3.14 * jariJari * jariJari);
+              }}
+            >
+              Hitung Luas
+            </button>
+            <h3>Luas Lingkaran: {luas}</h3>
+          </div>
+        );
+      };
+      const JajarGenjang = () => {
+        const [luas, setLuas] = React.useState(0);
+        const [alas, setAlas] = React.useState(0);
+        const [tinggi, setTinggi] = React.useState(0);
+
+        return (
+          <div
+            style={{
+              textAlign: "center",
+              padding: "20px",
+              border: "1px solid black",
+              borderRadius: "10px",
+              width: "400px",
+              margin: "0 auto",
+              backgroundColor: "#f0f0f0",
+              color: "#333",
+            }}
+          >
+            <h2>Ini Komponen Jajar Genjang</h2>
+            <p>Rumus Luas Jajar Genjang = Alas x Tinggi</p>
+            <label>Alas:</label>
+            <input type="number" onChange={(e) => setAlas(e.target.value)} />
+            <br />
+            <label>Tinggi:</label>
+            <input type="number" onChange={(e) => setTinggi(e.target.value)} />
+            <br />
+            <button
+              onClick={() => {
+                setLuas(alas * tinggi);
+              }}
+            >
+              Hitung Luas
+            </button>
+            <h3>Luas Jajar Genjang: {luas}</h3>
+          </div>
+        );
+      };
+
+      const NavigasiComponent = () => {
+        const [component, setComponent] = React.useState("Persegi");
+
+        return (
+          <>
+            <nav>
+              <div
+                style={{
+                  backgroundColor: "lightgray",
+                  padding: "15px",
+                }}
+              >
+                <ul
+                  style={{
+                    display: " flex",
+                    gap: "20px",
+                    justifyContent: "center",
+                  }}
+                >
+                  <li onClick={() => setComponent("Persegi")}>Persegi</li>
+                  <li onClick={() => setComponent("PersegiPanjang")}>
+                    PersegiPanjang
+                  </li>
+                  <li onClick={() => setComponent("Segitiga")}>Segitiga</li>
+                  <li onClick={() => setComponent("Lingkaran")}>Lingkaran</li>
+                  <li onClick={() => setComponent("JajarGenjang")}>
+                    JajarGenjang
+                  </li>
+                </ul>
+              </div>
+            </nav>
+            <br></br>
+
+            {component === "Persegi" ? (
+              <Persegi></Persegi>
+            ) : component === "PersegiPanjang" ? (
+              <PersegiPanjang></PersegiPanjang>
+            ) : component === "Segitiga" ? (
+              <Segitiga></Segitiga>
+            ) : component === "Lingkaran" ? (
+              <Lingkaran></Lingkaran>
+            ) : (
+              <JajarGenjang></JajarGenjang>
+            )}
+          </>
+        );
+      };
+
+      const HomePage = () => {
+        return (
+          <div>
+            <NavigasiComponent></NavigasiComponent>
+          </div>
+        );
+      };
+
+      ReactDOM.createRoot(document.getElementById("app")).render(
+        <HomePage></HomePage>,
+      );
+    </script>
+  </body>
+</html>

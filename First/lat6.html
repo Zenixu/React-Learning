@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Belajar React</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+  <div id="app"></div>
+
+  <script type="text/babel">
+    const Persegi = ({sisi}) => {
+        const [luas, setLuas] = React.useState(0);
+
+            const hitungLuas = () => {
+                const sisi = document.getElementById('sisi').value;
+                setLuas (sisi * sisi);
+            }
+        
+        return (
+            <>
+            <input id="sisi" type="text" onChange={hitungLuas} />
+            <label>{luas}</label>
+            </>
+        )
+    };
+
+    const Kubus = ({sisi}) => {
+        const [volume, setVolume] = React.useState(0);
+
+            const hitungVolume = () => {
+                const sisi = document.getElementById('sisi').value;
+                setVolume (sisi * sisi * sisi);
+            }
+
+        return (
+            <>
+            <input id="sisi" type="text" onChange={hitungVolume} />
+            <label>{volume}</label>
+            </>
+        )
+    };
+
+    const container = document.getElementById("app");
+    const root = ReactDOM.createRoot(container);
+    root.render(
+        <>
+            <Persegi />
+            <Kubus />
+        </>
+    );
+  </script>
+
+</body>
+</html>

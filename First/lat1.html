@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const container = document.getElementById("root");
+        const root = ReactDOM.createRoot(container);
+
+        function Header({author}){
+            return (<h1>Belajar React Bareng {author ? author : 'PAKH YAYAT'}💓💓</h1>);
+        }
+
+        const Button = () => {
+            const [counter, setcounter] = React.useState (0);
+
+            const handleCounter = () => setcounter(counter + 1);
+            return (
+                <>
+                    <button onClick={handleCounter}>{counter}</button>
+                </>
+            );
+        };
+
+        const Content = () => {
+            const siswa = ["Asep", "Budi", "Caca", "Dodi"]
+            return (
+                <>
+                    <ul>
+                        {
+                            siswa.map((siswa) => (
+                                <li>{siswa}</li>
+                            ))
+                        }
+                    </ul>
+                </>
+            )
+        };
+        function HomePage (){
+            return (
+                <>
+                    <div>
+                        <NavBar />
+                        <Header />
+                        <Header author="PAKH IYAN" />
+                        <Content />
+                        <Button />
+                        <Footer/>
+
+                    </div>
+                </>
+            );
+        }
+
+
+        function NavBar (){
+            return (
+                <nav>
+                    <ul>
+                        <li>Home</li>
+                        <li>About</li>
+                        <li>Contact</li>
+                    </ul>
+                </nav>
+            );
+        }
+
+        function Footer (){
+            return (
+                <footer>
+
+
+                    // <p>Copyright 2024</p>
+
+                </footer>
+            );
+        }
+        root.render (
+            <>
+                <HomePage/>
+            </>
+        );
+    </script>
+</body>
+</html>
